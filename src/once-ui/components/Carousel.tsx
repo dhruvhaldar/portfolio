@@ -498,6 +498,8 @@ const Carousel: React.FC<CarouselProps> = ({
                 {images.length > 1 && (
                   <span
                     style={{
+                      flexShrink: 0,
+                      whiteSpace: "nowrap",
                       padding: "2px 8px",
                       borderRadius: "12px",
                       backgroundColor: "rgba(255, 255, 255, 0.15)",
