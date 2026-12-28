@@ -93,6 +93,7 @@ function createImage({ alt, src, ...props }: SmartImageProps & { src: string }) 
       radius="m-4"
       aspectRatio="16/9"
       objectFit="contain"
+      enlarge={true}
       responsive={{ mobile: '400px', tablet: '400px', desktop: '800px' }}
       alt={alt}
       src={src}
