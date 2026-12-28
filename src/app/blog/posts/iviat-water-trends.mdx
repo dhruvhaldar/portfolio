@@ -1,0 +1,77 @@
+---
+title: "How Much Water Stays After the Monsoon? Building IVIAT"
+publishedAt: "2026-12-28"
+summary: "I built IVI Water Trends to follow surface water through the dry season. Two watersheds in Pune helped me see why the choice of season changes the story."
+tag: "IVIAT, Surface Water, Watershed Analysis, Geospatial Analysis, Python, Streamlit, CoRE Stack, DEM, Hydrology"
+image: "/iviat/khed-terrain.png"
+---
+
+In 2024, a watershed in Mawal had a little more surface water during the monsoon than it did in 2023. By the measure I was most interested in, though, it had **less**.
+
+The area mapped in the Kharif class went from 78.41 to 79.16 hectares. The area where water persisted through Kharif, Rabi and Zaid fell from 69.33 to 67.10 hectares. If I’d plotted only the first series, I’d have missed a drop of 2.23 hectares in the second.
+
+That’s the question behind [IVI Water Trends (IVIAT)](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool), my Interactive Visualization and Impact Assessment Tool. If a village builds a farm pond or a check dam, what can we learn about the water that’s still there months after the rains?
+
+## CoRE Stack and IIT Delhi
+
+IVIAT was featured in the CoRE Stack developer community, where I was invited to walk through how I use the data. A PhD researcher at IIT Delhi is also using the project as a reference for a study of how people use **Know Your Landscape (KYL)** to identify landscape stresses and support work on the ground.
+
+One question from that exchange has stayed with me. Who would actually use the output? For me, a useful result would be a field team looking at the Mawal plot and deciding to check what happened between the monsoon and summer of 2024. I’d be especially interested in what the people maintaining those ponds saw that year.
+
+## How I got from CFD to a watershed
+
+Most of my working day involves computational fluid dynamics. I’m used to asking what a coloured patch on a plot actually represents. With watershed data, I had to ask the same question about a blue patch on a map. A satellite can give me an estimate of the area covered by water. I’d need depth information to work out how many cubic metres it holds.
+
+I started with sample data while I was waiting for access to the live APIs. That turned out to be a useful constraint. I wanted someone else to be able to open the app, repeat a comparison and check my arithmetic without needing my credentials.
+
+The Streamlit app now includes saved CoRE Stack reports for two micro-watersheds in Pune district, Maharashtra. The one in Khed is `18_108086` and the one in Mawal is `18_70700`. Those IDs matter. The figures here describe two specific watersheds, not the whole of either block.
+
+## Reading the workflow
+
+<img src="/iviat/workflow.svg" alt="IVIAT workflow showing the water analysis, report comparison and terrain branches and their export formats" style={{ aspectRatio: "1327 / 774", objectFit: "contain" }} />
+
+[Open the full-size workflow diagram](/iviat/workflow.svg) · [View the Graphviz source](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/docs/diagrams/workflow.dot)
+
+The first split in the diagram is the important one. I can start with a table of observations, open a published watershed report or inspect the terrain. Each route answers a different question.
+
+### 1. What changed at a particular site?
+
+The four inputs on the water analysis branch all end up in the same table. I can use the examples, read the saved reports, upload a CSV or fetch observations through the authenticated API. A row needs a location, year, season and water area in hectares. If two rows have the same location, year and season, I want to resolve that before calculating an average.
+
+The CoRE Stack reports have three overlapping classes. I keep the original labels alongside the shorter season names used by the Python library.
+
+- **Kharif** maps to monsoon.
+- **Kharif-Rabi** tracks water that persists into winter.
+- **Kharif-Rabi-Zaid** tracks water that persists into summer.
+
+Adding all three would count some of the same water several times. Instead, I follow one class across years. That gives me nine observations per class from 2017 through 2025, or 54 across the two watersheds. A straight line fitted to one series gives a slope in hectares per year. I check the individual years too. A slope alone would hide the reversal in Mawal that caught my attention.
+
+There’s a second, optional table for natural resource management (NRM) work. I match it by location and year. A recorded zero means a pond was absent. A missing record means I don’t know. I leave unmatched rows out of the pond comparison and keep their water observations in the seasonal analysis.
+
+For a field team, I’d export a short summary or a PDF. For someone who wants to check which rows went into a result, I’d send the filtered CSV or Excel file. An interactive HTML chart lets a colleague inspect individual points without installing Python.
+
+### 2. How do two watersheds compare?
+
+The report explorer has its own year controls. This is where I switch from hectares to a percentage, and where it’s particularly easy to pick the wrong denominator.
+
+![IVIAT report explorer showing persistent water as a share of watershed area and the change between two three-year periods](/iviat/watersheds.png)
+
+*The two charts use the same water class. The left compares places in 2025. The right compares each place with its own earlier years.*
+
+In 2025, Khed had 3.70 hectares of persistent surface water across 1,266.75 hectares of land and water. That works out to **0.29% of the watershed**. Mawal had 72.50 hectares across 1,783.62 hectares, or **4.06%**.
+
+Now take that same 72.50 and divide it by Mawal’s Kharif water area of 80.18 hectares. The answer is **90.4%**. That tells me how the persistent extent compares with the monsoon extent. It would be a mistake to say that Mawal retained 90.4% of its rainfall.
+
+The chart on the right compares the mean for 2017–2019 with the mean for 2023–2025. Persistent area fell by 15.6% in Khed and 12.0% in Mawal. I’d want to look at rainfall, water use and when the structures were built before attributing either change to an intervention.
+
+### 3. Where does the water sit in the landscape?
+
+The screenshot at the top is the Khed terrain viewer running locally. That dark blue strip down the middle is low ground. **Blue means elevation here, not water.** I used a digital elevation model (DEM) for this view, independently of the seasonal observations.
+
+The app reads the elevation grid with Rasterio, projects the coordinates into metres with PyProj and builds a triangular surface inside the watershed boundary. Plotly renders it in the browser. At the original scale, the sampled elevations run from 601.0 to 795.5 metres. I can exaggerate the vertical scale to inspect a shallow feature without changing the elevation values.
+
+The two export arrows on this branch are worth following. The GeoTIFF is the original raster I’d open in QGIS. The VTP file is the triangulated surface I’d inspect in ParaView. Filtering triangles by elevation can help me examine a valley floor, but it doesn’t tell me which parts would flood. For that I’d need to know how water enters, moves through and drains out of the valley.
+
+## Try the comparison yourself
+
+The [repository](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool) includes the [Khed report](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/data/core_stack/khed.json) and the [Mawal report](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/data/core_stack/mawal.json). From the project directory on Linux or macOS, run `./run-dashboard.sh`. Choose **CoRE Stack reports** in the sidebar, then open the tab with the same name. Select **Surface water** and compare the 2023 and 2024 rows for Mawal. You won’t need an API key.

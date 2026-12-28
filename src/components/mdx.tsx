@@ -15,7 +15,8 @@ import {
   Icon,
   SmartLink,
   SmartImage,
-  Flex
+  Flex,
+  Carousel
 } from "@/once-ui/components";
 
 import {
@@ -91,6 +92,7 @@ function createImage({ alt, src, ...props }: SmartImageProps & { src: string }) 
       loading={isSpaceDebrisAvif ? 'eager' : 'lazy'}
       radius="m-4"
       aspectRatio="16/9"
+      objectFit="contain"
       responsive={{ mobile: '400px', tablet: '400px', desktop: '800px' }}
       alt={alt}
       src={src}
@@ -297,6 +299,7 @@ const components = {
   Icon,
   SmartLink,
   ProjectTable,
+  Carousel,
   iframe: (props: any) => <LazyframeVideo {...props} />,
   Video: LazyframeVideo,
 };
