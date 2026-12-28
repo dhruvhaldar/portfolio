@@ -229,12 +229,6 @@ export default function About() {
                         label={item.name}
                         size="s"
                         variant="secondary"
-                        style={{
-                          backgroundColor: 'rgba(0, 0, 0, 0.01)',
-                          backdropFilter: 'blur(10px)',
-                          WebkitBackdropFilter: 'blur(10px)',
-                          border: '1px solid var(--neutral-border-strong)',
-                        }}
                       />
                       <IconButton
                         className="s-flex-show"
@@ -243,12 +237,6 @@ export default function About() {
                         icon={item.icon}
                         tooltip={item.name}
                         variant="secondary"
-                        style={{
-                          backgroundColor: 'var(--neutral-background)',
-                          backdropFilter: 'blur(10px)',
-                          WebkitBackdropFilter: 'blur(10px)',
-                          border: '1px solid var(--neutral-border-strong)',
-                        }}
                       />
                     </React.Fragment>
                   ))}
@@ -266,11 +254,8 @@ export default function About() {
                 marginBottom="l"
                 padding="16"
                 radius="l"
-                style={{
-                  width: "100%",
-                  backdropFilter: 'blur(10px)',
-                  background: 'var(--neutral-alpha-weak)'
-                }}
+                fillWidth
+                className="glass-panel"
               >
                 {about.intro.description}
               </Column>
@@ -310,7 +295,7 @@ export default function About() {
                       fillWidth
                       padding="16"
                       radius="l"
-                      style={{ backdropFilter: 'blur(10px)', background: 'var(--neutral-alpha-weak)' }}
+                      className="glass-panel"
                     >
                       <div className={styles.experienceHeader}>
                         <Text id={experience.company} className={styles.smallWeight} variant="body-strong-xl">
@@ -387,7 +372,7 @@ export default function About() {
                       gap="4"
                       padding="16"
                       radius="l"
-                      style={{ backdropFilter: 'blur(10px)', background: 'var(--neutral-alpha-weak)' }}
+                      className="glass-panel"
                     >
                       <Text id={institution.name} className={`${styles.textAlign2} ${styles.nameHeading} ${styles.smallWeight}`} variant="body-strong-xl">
                         {institution.name}
@@ -419,7 +404,7 @@ export default function About() {
                       fillWidth
                       padding="16"
                       radius="l"
-                      style={{ backdropFilter: 'blur(10px)', background: 'var(--neutral-alpha-weak)' }}
+                      className="glass-panel"
                     >
                       <Row gap="24" vertical="center">
                         <Column vertical="center">

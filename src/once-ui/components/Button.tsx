@@ -98,6 +98,8 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps | AnchorProps>
         }
         aria-busy={loading ? "true" : undefined}
         className={classNames(
+          (variant === "primary" || variant === "secondary") && "glass-control",
+          variant === "secondary" && "glass-secondary",
           styles.button,
           styles[variant],
           styles[size],

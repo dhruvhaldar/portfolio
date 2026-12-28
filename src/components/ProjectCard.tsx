@@ -62,9 +62,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <Column
         fillWidth
         gap="m"
+        className="glass-panel"
         style={{
-          backdropFilter: "blur(10px)",
-          background: "var(--neutral-alpha-weak)",
           borderRadius: "var(--radius-l)",
           padding: "var(--static-space-16)",
         }}

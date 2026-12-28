@@ -34,10 +34,8 @@ export const Header = () => {
           style={{ maxWidth: "1200px", width: "100%" }}
         >
           <Flex
-            background="surface"
-            border="neutral-medium"
+            className="glass-nav"
             radius="m-4"
-            shadow="l"
             padding="4"
             horizontal="center"
             style={{ minWidth: "fit-content" }}

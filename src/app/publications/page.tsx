@@ -76,15 +76,12 @@ export default function Publication() {
               <SmartLink
                 href="https://scholar.google.com/citations?user=261XKxgAAAAJ&hl=en"
                 target="_blank"
-                className={styles.hover}
+                className={`glass-panel ${styles.hover}`}
                 unstyled
                 style={{
                   display: 'flex',
                   padding: 'var(--static-space-16)',
-                  background: 'var(--neutral-alpha-weak)',
-                  backdropFilter: 'blur(10px)',
                   borderRadius: 'var(--radius-l)',
-                  border: '1px solid var(--neutral-alpha-medium)',
                 }}
               >
                 <Flex gap="12" vertical="center">
@@ -104,15 +101,12 @@ export default function Publication() {
               <SmartLink
                 href="https://orcid.org/0000-0002-2734-313X"
                 target="_blank"
-                className={styles.hover}
+                className={`glass-panel ${styles.hover}`}
                 unstyled
                 style={{
                   display: 'flex',
                   padding: 'var(--static-space-16)',
-                  background: 'var(--neutral-alpha-weak)',
-                  backdropFilter: 'blur(10px)',
                   borderRadius: 'var(--radius-l)',
-                  border: '1px solid var(--neutral-alpha-medium)',
                 }}
               >
                 <Flex gap="12" vertical="center">

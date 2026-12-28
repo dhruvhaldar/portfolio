@@ -34,7 +34,7 @@ export default function Post({ post, thumbnail = false }: PostProps) {
 
   return (
     <Spotlight
-      className={`fill-width ${styles.citationHover}`}
+      className={`fill-width glass-panel ${styles.citationHover}`}
       style={{
         display: "flex",
         flexDirection: "column",
@@ -42,9 +42,6 @@ export default function Post({ post, thumbnail = false }: PostProps) {
         marginBottom: "var(--static-space-16)",
         padding: "var(--static-space-24)",
         borderRadius: "var(--radius-l)",
-        backdropFilter: "blur(10px)",
-        background: "var(--neutral-alpha-weak)",
-        border: "1px solid var(--neutral-alpha-medium)",
         transition: "background 0.2s ease-in-out",
         cursor: "pointer",
       }}

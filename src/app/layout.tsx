@@ -1,6 +1,7 @@
 import "@/once-ui/styles/index.scss";
 import { colors } from "@/once-ui/tokens/colors";
 import "@/once-ui/tokens/index.scss";
+import "./glass.scss";
 import { baseURL, effects, style } from "@/app/resources";
 import { Header, RouteGuard } from "@/components";
 import classNames from "classnames";

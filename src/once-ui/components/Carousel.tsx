@@ -305,20 +305,33 @@ const Carousel: React.FC<CarouselProps> = ({
                 border-radius: 50%;
                 cursor: pointer;
                 transition: transform 0.15s ease, background-color 0.15s ease;
-                border: 1px solid rgba(255, 255, 255, 0.6);
-                color: #ffffff;
-                background-color: rgba(14, 20, 30, 0.74);
-                background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.22), transparent 45%, rgba(255, 255, 255, 0.08));
-                -webkit-backdrop-filter: blur(10px) saturate(160%);
-                backdrop-filter: blur(10px) saturate(160%);
-                box-shadow:
-                  inset 0 1px 1px rgba(255, 255, 255, 0.55),
-                  inset 0 -1px 2px rgba(255, 255, 255, 0.18),
-                  0 3px 10px rgba(0, 0, 0, 0.32);
                 padding: 0;
+                background-color: transparent;
+              }
+              .carousel-popup-counter {
+                background-color: rgba(10, 22, 44, 0.58);
+              }
+              .carousel-popup-btn,
+              .carousel-popup-counter {
+                color: white;
+                border: 1px solid color-mix(in srgb, var(--function-brand-500) 18%, rgba(255, 255, 255, 0.45));
+                background-image:
+                  radial-gradient(ellipse at 50% 55%, transparent 49%, var(--glass-rim) 67%, transparent 74%),
+                  radial-gradient(ellipse 75% 34% at 30% 0%, rgba(255, 255, 255, 0.48), transparent),
+                  radial-gradient(ellipse 80% 45% at 83% 105%, rgba(255, 255, 255, 0.5), transparent);
+                -webkit-backdrop-filter: blur(7px) saturate(185%);
+                backdrop-filter: blur(7px) saturate(185%);
+                box-shadow:
+                  inset 1px 1px 1px rgba(255, 255, 255, 0.9),
+                  inset -1px -1px 2px rgba(255, 255, 255, 0.72),
+                  inset 0 0 5px var(--glass-rim),
+                  0 2px 8px rgba(0, 8, 24, 0.35);
+              }
+              .carousel-popup-btn svg {
+                filter: drop-shadow(0 0 0.8px #142039) drop-shadow(0 1px 1px #142039);
               }
               .carousel-popup-btn:hover {
-                background-color: rgba(14, 20, 30, 0.68);
+                background-color: rgba(255, 255, 255, 0.12);
                 transform: scale(1.08);
               }
               .carousel-popup-btn:focus-visible {
@@ -497,12 +510,12 @@ const Carousel: React.FC<CarouselProps> = ({
               >
                 {images.length > 1 && (
                   <span
+                    className="carousel-popup-counter"
                     style={{
                       flexShrink: 0,
                       whiteSpace: "nowrap",
                       padding: "2px 8px",
                       borderRadius: "12px",
-                      backgroundColor: "rgba(255, 255, 255, 0.15)",
                       fontSize: "0.75rem",
                       fontWeight: 600,
                       letterSpacing: "0.02em",
