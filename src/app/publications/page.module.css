@@ -1,11 +1,3 @@
-.hover {
-  transition: all 0.2s ease-in-out;
-}
-
-.hover:hover {
-  background: var(--neutral-alpha-medium) !important;
-}
-
 .headerTitle {
   margin-top: var(--static-space-l);
   margin-bottom: var(--static-space-s);

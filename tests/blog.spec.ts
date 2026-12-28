@@ -45,3 +45,34 @@ test.describe('Blog Page Navigation and Content', () => {
   });
 
 });
+
+test('Blog links to a readable RSS feed instead of the newsletter form', async ({ page }) => {
+  await page.goto('/blog');
+  await expect(page.getByRole('link', { name: 'Follow via RSS' })).toHaveAttribute('href', '/rss.xml');
+  await expect(page.getByRole("link", { name: "Follow via RSS" }).locator("svg")).toBeVisible();
+  await expect(page.locator('input[name="email_address"]')).toHaveCount(0);
+  const discovery = page.locator('link[rel="alternate"][type="application/rss+xml"]');
+  await expect(discovery).toHaveAttribute('href', /^https:\/\/.+\/rss\.xml$/);
+
+  const response = await page.request.get('/rss.xml');
+  expect(response.ok()).toBeTruthy();
+  const feed = await page.evaluate((xml) => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    return {
+      version: doc.documentElement.getAttribute('version'),
+      items: Array.from(doc.querySelectorAll('channel > item'), item => ({
+        url: item.querySelector('link')?.textContent,
+        guid: item.querySelector('guid')?.textContent,
+        date: Date.parse(item.querySelector('pubDate')?.textContent ?? ''),
+      })),
+    };
+  }, await response.text());
+  expect(feed.version).toBe('2.0');
+  expect(feed.items.length).toBeGreaterThan(0);
+  for (const [index, item] of feed.items.entries()) {
+    expect(item.url).toMatch(/^https:\/\/.+\/blog\/.+/);
+    expect(item.guid).toBe(item.url);
+    expect(Number.isFinite(item.date)).toBe(true);
+    if (index > 0) expect(item.date).toBeLessThanOrEqual(feed.items[index - 1].date);
+  }
+});
