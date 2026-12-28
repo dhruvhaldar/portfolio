@@ -49,11 +49,15 @@ The CoRE Stack reports have three overlapping classes. I keep the original label
 - **Kharif-Rabi** tracks water that persists into winter.
 - **Kharif-Rabi-Zaid** tracks water that persists into summer.
 
-Adding all three would count some of the same water several times. Instead, I follow one class across years. That gives me nine observations per class from 2017 through 2025, or 54 across the two watersheds. A straight line fitted to one series gives a slope in hectares per year. I check the individual years too. A slope alone would hide the reversal in Mawal that caught my attention.
+Adding all three would count some of the same water several times. Instead, I follow one class across years. That gives me nine observations per class from 2017 through 2025, or 54 across the two watersheds. A straight line fitted to one series gives a slope in hectares per year. Across all 6 estimable location/season groups, all 6 show a decreasing fitted water area, with the largest drop at **-1.39 ha/year** for `18_70700` (summer). Those are descriptive fits rather than forecasts, and I check the individual years too—a slope alone would hide the 2023–2024 reversal in Mawal that caught my attention.
 
-There’s a second, optional table for natural resource management (NRM) work. I match it by location and year. A recorded zero means a pond was absent. A missing record means I don’t know. I leave unmatched rows out of the pond comparison and keep their water observations in the seasonal analysis.
+![IVIAT seasonal water area trends in Light theme](/iviat/seasonal-trends.png)
 
-For a field team, I’d export a short summary or a PDF. For someone who wants to check which rows went into a result, I’d send the filtered CSV or Excel file. An interactive HTML chart lets a colleague inspect individual points without installing Python.
+*Seasonal water area trends across years for the selected watershed.*
+
+There’s a second, optional table for natural resource management (NRM) work, matched by location and year. A recorded zero means no pond was built; a blank means we simply don't have that record. Rather than guessing, I exclude unmatched rows from the pond comparison while still keeping their water data in the seasonal analysis.
+
+For a field team, I’d export a short summary as **PDF**, plain **text**, or a bundled **ZIP** archive. For someone who wants to check which rows went into a result or run their own scripts, I’d send the filtered **CSV**, **Excel**, **JSON**, or **Parquet** file. From **Chart studio**, I can also export a standalone interactive **HTML** chart (`studio-chart.html`) so a colleague can inspect individual points—or compare impact metrics like crop production in tonnes/ha—in a web browser without installing Python, while keeping the warning that overlapping seasonal classes shouldn't be read as unique water-covered land. On the terrain branch, **GeoTIFF** and **VTP** exports carry the elevation data into QGIS or ParaView.
 
 ### 2. How do two watersheds compare?
 
@@ -73,9 +77,11 @@ The chart on the right compares the mean for 2017–2019 with the mean for 2023�
 
 The screenshot at the top is the Khed terrain viewer running locally. That dark blue strip down the middle is low ground. **Blue means elevation here, not water.** I used a digital elevation model (DEM) for this view, independently of the seasonal observations.
 
-The app reads the elevation grid with Rasterio, projects the coordinates into metres with PyProj and builds a triangular surface inside the watershed boundary. Plotly renders it in the browser. At the original scale, the sampled elevations run from 601.0 to 795.5 metres. I can exaggerate the vertical scale to inspect a shallow feature without changing the elevation values.
+The app reads the elevation grid with Rasterio, projects the coordinates from `EPSG:4326` into metres using UTM zone 43N (`EPSG:32643`) with PyProj, and builds a triangular surface inside the watershed boundary at roughly 26 m east-west × 21 m north-south spacing. Plotly/WebGL renders it in the browser. At `1×` scale, the sampled elevations for Khed (`18_108086`) run from **601.0 m** to **795.5 m** (**194.5 m** of relief). I can adjust vertical exaggeration up to `5×` to inspect a shallow feature without changing the underlying elevation values or VTK exports.
 
 The two export arrows on this branch are worth following. The GeoTIFF is the original raster I’d open in QGIS. The VTP file is the triangulated surface I’d inspect in ParaView. Filtering triangles by elevation can help me examine a valley floor, but it doesn’t tell me which parts would flood. For that I’d need to know how water enters, moves through and drains out of the valley.
+
+In practice, that bridge between GIS and 3D mesh export is also where my CFD background comes back in: exporting a watershed surface as `.vtp` means I can load the exact same terrain into ParaView or even a browser-based VTK viewer like FOAMTrame to inspect slope and elevation without switching mental models.
 
 ## Try the comparison yourself
 

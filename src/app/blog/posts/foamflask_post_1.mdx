@@ -32,7 +32,9 @@ The entry point is `app.py`, which runs a **Trame 3** server on port `8087` and 
 
 - **Shared action boundary:** Instead of letting UI buttons run arbitrary shell strings, every OpenFOAM command (`blockMesh`, `snappyHexMesh`, `checkMesh`, `Allrun`, `Allclean`) goes through `backend/case/capabilities.py` and a FIFO worker (`backend/simulation_queue.py`). That way, unavailable actions stay visible with their exact missing prerequisite, and future automation or chatbot tools can call the exact same validated actions.
 - **SQLite + WAL (`foamtrame.db`):** I chose embedded SQLite with WAL mode (`database.py` and `app_state.py`) so FOAMTrame stays local-first with zero database setup. Case files, meshes, and solver logs stay on disk in `tutorial_cases/`, while SQLite tracks configuration, preferences, and up to 100 run-history records—with shallow JSON and deep ZIP backup/restore built in.
-- **Docker + server-side VTK:** OpenFOAM commands execute inside a configured Docker image (like `haldardhruv/ubuntu_noble_openfoam:v12`) against the mounted case workspace, while **VTK / PyVista** handles geometry, mesh inspection, and post-processing rendering on the server.*
+- **Docker + server-side VTK:** OpenFOAM commands execute inside a configured Docker image (like `haldardhruv/ubuntu_noble_openfoam:v12`) against the mounted case workspace, while **VTK / PyVista** handles geometry, mesh inspection, and post-processing rendering on the server.
+- **Performance & Caching:** I used **Cachebox** for thread-safe LRU memoization on repeated `controlDict` metadata reads and safe-clean directory scans, while keeping residual log parsing append-aware so live plots only read newly appended solver output.
+- **Zero-friction setup & backups:** Cross-platform installers (`install.ps1` and `install.sh`) use `uv.lock` and bundle CPython/uv fallbacks in `.foamtrame-tools/` for offline or locked-down machines. From **Settings**, you can export either a lightweight **Shallow Copy** JSON (preferences and run history) or a **Deep Copy** ZIP (everything plus all cases and results, validated against path traversal and symlinks).*
 
 ## Engineering Challenges
 
