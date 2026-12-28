@@ -23,8 +23,10 @@ I didn't want to build a "black box" that hides everything. Instead, I wanted a 
 
 <img src="/foamtrame/architecture.svg" alt="FOAMTrame architecture diagram showing Browser UI, Trame server, Application Services, SQLite, Docker, Case Workspace, and VTK/PyVista" style={{ aspectRatio: "1200 / 520", objectFit: "contain" }} />
 
-[Open the full-size architecture diagram](/foamtrame/architecture.svg)<br />
-[View the FOAMTrame repository](https://github.com/dhruvhaldar/FOAMTrame)
+<Column gap="4">
+  <SmartLink href="/foamtrame/architecture.svg">Open the full-size architecture diagram</SmartLink>
+  <SmartLink href="https://github.com/dhruvhaldar/FOAMTrame">View the FOAMTrame repository</SmartLink>
+</Column>
 
 The entry point is `app.py`, which runs a **Trame 3** server on port `8087` and connects the Vue 2 + Vuetify browser UI over `wslink`. I split the app into modular tabs under `tabs/` (Setup, Geometry, Meshing, Physics, Run/Log, Plots, Post, Documentation, and Settings) and keep all heavy lifting in `backend/`.
 

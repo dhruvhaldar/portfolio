@@ -300,7 +300,9 @@ const components = {
   Icon,
   SmartLink,
   ProjectTable,
-  Carousel,
+  Carousel: (props: any) => (
+    <Carousel fillWidth revealedByDefault aspectRatio="16/9" style={{ width: "100%" }} {...props} />
+  ),
   iframe: (props: any) => <LazyframeVideo {...props} />,
   Video: LazyframeVideo,
 };

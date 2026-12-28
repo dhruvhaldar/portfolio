@@ -10,7 +10,9 @@ In 2024, a watershed in Mawal had a little more surface water during the monsoon
 
 The area mapped in the Kharif class went from 78.41 to 79.16 hectares. The area where water persisted through Kharif, Rabi and Zaid fell from 69.33 to 67.10 hectares. If I’d plotted only the first series, I’d have missed a drop of 2.23 hectares in the second.
 
-That’s the question behind [IVI Water Trends (IVIAT)](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool), my Interactive Visualization and Impact Assessment Tool. If a village builds a farm pond or a check dam, what can we learn about the water that’s still there months after the rains?
+That’s why I built [IVI Water Trends (IVIAT)](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool), my Interactive Visualization and Impact Assessment Tool—to answer a simple question:
+
+> When a village builds a farm pond or check dam, how much of that water actually stays months after the monsoon?
 
 ## CoRE Stack and IIT Delhi
 
@@ -30,8 +32,10 @@ The Streamlit app now includes saved CoRE Stack reports for two micro-watersheds
 
 <img src="/iviat/workflow.svg" alt="IVIAT workflow showing the water analysis, report comparison and terrain branches and their export formats" style={{ aspectRatio: "1327 / 774", objectFit: "contain" }} />
 
-[Open the full-size workflow diagram](/iviat/workflow.svg)<br />
-[View the Graphviz source](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/docs/diagrams/workflow.dot)
+<Column gap="4">
+  <SmartLink href="/iviat/workflow.svg">Open the full-size workflow diagram</SmartLink>
+  <SmartLink href="https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/docs/diagrams/workflow.dot">View the Graphviz source</SmartLink>
+</Column>
 
 The first split in the diagram is the important one. I can start with a table of observations, open a published watershed report or inspect the terrain. Each route answers a different question.
 
