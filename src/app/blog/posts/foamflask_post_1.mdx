@@ -48,16 +48,21 @@ CFD is visual. Staring at scaling residuals in a log file is boring. I wanted us
 
 I integrated **PyVista** (a Python wrapper for VTK) and **Trame** on the backend to render 3D meshes and simulation results directly in the browser. Below is the full workflow across the four tabs—Geometry, Meshing, Physics, and Post-Processing (rendering a real terrain mesh exported from [IVIAT](/blog/iviat-water-trends) to demonstrate VTP/mesh post-processing in the viewer).
 
-<Carousel
-  revealedByDefault={true}
-  aspectRatio="16 / 9"
-  images={[
-    { src: "/foamtrame/geometry.png", alt: "FOAMTrame Geometry workspace" },
-    { src: "/foamtrame/meshing.png", alt: "FOAMTrame Meshing workspace" },
-    { src: "/foamtrame/physics.png", alt: "FOAMTrame Physics workspace" },
-    { src: "/foamtrame/post.png", alt: "FOAMTrame Post-Processing workspace rendering an exported IVIAT terrain mesh" },
-  ]}
-/>
+![FOAMTrame Geometry workspace](/foamtrame/geometry.png)
+
+*The Geometry tab lets you inspect and manage your case geometry before generating a mesh.*
+
+![FOAMTrame Meshing workspace](/foamtrame/meshing.png)
+
+*Configuring mesh parameters in the Meshing tab without hand-editing dictionary files.*
+
+![FOAMTrame Physics workspace](/foamtrame/physics.png)
+
+*Setting up solver and boundary conditions in the Physics tab.*
+
+![FOAMTrame Post-Processing workspace rendering an exported IVIAT terrain mesh](/foamtrame/post.png)
+
+*Post-processing view rendering an exported IVIAT terrain mesh directly in the browser.*
 
 ## What's Next?
 
