@@ -48,6 +48,8 @@ To fix this, I implemented an automated **Permissions Auto-Fix** system. When FO
 ### 2. Meshing and Physics Setup
 Before you ever hit "Run", you need a clean mesh and sensible boundary conditions. I structured FOAMTrame into dedicated stages—Geometry, Meshing, Physics, and Post-Processing—so you don't have to hunt through `system/` and `constant/` directories just to change a parameter.
 
+The **Physics** tab handles single-region incompressible flow (steady or transient, laminar or $k$-$\omega$ SST) for both OpenFOAM Foundation 12/13 (`foamRun`) and OpenCFD (`simpleFoam` / `pimpleFoam`), showing exact dictionary diffs before saving and rolling back automatically if a write fails. In **Plots**, you can stream live residuals and scalar fields, switch between glass, white, black, and grey themes, and export publication-ready PNGs on a white background. On the **Post** tab, FOAMTrame reads `.vtk`, `.vtu`, `.vtp`, `.vti`, `.vtr`, `.vts`, `.ply`, `.stl`, and `.obj` files server-side with slice, clip, transform, and streamline controls. There's also an optional **Flask companion API** (`flask_server.py` on port `5000` with `X-FOAMTrame-API-Key` protection) and an in-app **Documentation** tab that renders `README.md` directly.
+
 ### 3. Seeing the Invisible
 CFD is visual. Staring at scaling residuals in a log file is boring. I wanted users to *see* the physics and geometry as they evolve.
 
