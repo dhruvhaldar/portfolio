@@ -1,4 +1,4 @@
-import { InlineCode, Flex, Row, Line } from "@/once-ui/components";
+import { Flex, Row, Line } from "@/once-ui/components";
 import { Text } from "@/once-ui/components/Text";
 
 const person = {
@@ -43,12 +43,12 @@ const social = [
 
 const home = {
   label: "",
-  title: `${person.name} Portfolio (With Projects and Publications)`,
-  description: `Explore Dhruv Haldar&apos;s portfolio, blending aerospace engineering with cutting-edge Computational Fluid Dynamics (CFD) expertise. 🚀 #Aerospace #CFD #Rocketry`,
+  title: `${person.name} | Senior CFD Engineer | Projects & Publications`,
+  description: `Explore Dhruv Haldar’s computational fluid dynamics (CFD) projects, research publications, and open-source software for aerospace and industrial applications.`,
   headline: (
     <Flex fillWidth horizontal="start">
       <span style={{ fontFamily: 'var(--font-family-code)' }}>
-        Architecting robust fluids, thermal, and simulation systems
+        I simulate fluid flow and build engineering software.
       </span>
     </Flex>
   ),
@@ -67,10 +67,18 @@ const home = {
   },
   subline: (
     <>
-      👋 Hi! I&apos;m Dhruv Haldar, a Senior CFD Engineer at{" "}
-      <InlineCode>
-        <a href="https://www.tridiagonal.com/" style={{ color: 'inherit', textDecoration: 'none' }}>Tridiagonal Inc.</a>
-      </InlineCode> where I specialize in end-to-end industrial fluid dynamics, simulation delivery, and advanced simulation workflow software. With 5+ years of combined industrial CFD and engineering experience across aerospace 🛩️, chemical/process 🧪, automotive 🏎️, and propulsion 🚀 applications, I own complete simulation lifecycles—from physical model selection and mesh sensitivity verification to engineering recommendation delivery. After hours, I build and publish open-source numerical tools on <a href="https://github.com/dhruvhaldar" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none', fontWeight: 'bold' }}>GitHub</a>.
+      <p>
+        I’m Dhruv Haldar, a Senior CFD Engineer at{" "}
+        <a href="https://www.tridiagonal.com/">Tridiagonal Inc.</a> I use computational
+        fluid dynamics (CFD) to help engineers evaluate designs, from aircraft wings
+        to industrial mixers.
+      </p>
+      <p>
+        In more than five years as an engineer, I’ve worked on aircraft icing, vehicle
+        aerodynamics, propulsion, and chemical processing. I share
+        open-source numerical tools on{" "}
+        <a href="https://github.com/dhruvhaldar" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
     </>
   ),
 };
@@ -79,7 +87,7 @@ const home = {
 const about = {
   label: "About",
   title: "About me",
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Learn about Dhruv Haldar’s engineering experience and research in aircraft icing, vehicle aerodynamics, multiphase flow, and CFD software development.`,
   path: "/about",
   tableOfContent: { display: true, subItems: true },
   avatar: { display: true },
@@ -89,7 +97,17 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        As an Aerospace Engineer and Senior CFD Specialist with over 5 years of professional and research experience, I combine deep fluid mechanics fundamentals with computational rigor. My expertise spans independent ownership of industrial CFD analyses—defining engineering questions and quantities of interest, selecting defensible turbulence and multiphase physics, assessing numerical sensitivity, validating predictions against experimental benchmarks, and delivering actionable engineering recommendations—alongside designing high-performance numerical and workflow software.
+        <p>
+          I’m an aerospace engineer who studies fluid flow and heat transfer. My work
+          ranges from predicting ice buildup on aircraft wings to modeling how fluids
+          mix in industrial equipment.
+        </p>
+        <p>
+          I start with the design question and choose the physical models needed to
+          answer it. I check how the mesh affects the results and compare predictions
+          with experimental data. These checks help me explain which conclusions
+          engineers can rely on and where uncertainty remains.
+        </p>
       </>
     ),
   },

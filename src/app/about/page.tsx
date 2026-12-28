@@ -1,3 +1,4 @@
+import { engineerProfile } from "@/app/resources/profile";
 import React from 'react';
 import { Avatar, Button, Column, Flex, Heading, Icon, IconButton, SmartLink, SmartImage, Spotlight, Tag, Text, Row } from "@/once-ui/components";
 import { ShareButton } from "@/components/ShareButton";
@@ -9,9 +10,9 @@ import { sanitizeJsonLd } from "@/app/utils/security";
 
 // Generate metadata for SEO and social sharing
 export async function generateMetadata() {
-  const title = about.title;
+  const title = `About ${person.name} | CFD Experience & Aerospace Research`;
   const description = about.description;
-  const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://${baseURL}/opengraph-image`;
 
   return {
     title,
@@ -19,6 +20,7 @@ export async function generateMetadata() {
     alternates: {
       canonical: `https://${baseURL}/about`,
     },
+    keywords: engineerProfile.knowsAbout,
     openGraph: {
       title,
       description,
@@ -65,19 +67,9 @@ const structure = [
 // Schema.org structured data for better SEO
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: person.name,
-  jobTitle: person.role,
-  description: about.intro.description,
-  url: `https://${baseURL}/about`,
-  image: `${baseURL}/images/${person.avatar}`,
-  sameAs: social
-    .filter((item) => item.link && !item.link.startsWith("mailto:"))
-    .map((item) => item.link),
-  worksFor: {
-    "@type": "Organization",
-    name: about.work.experiences[0].company || "",
-  },
+  "@type": "ProfilePage",
+  url: engineerProfile.url,
+  mainEntity: engineerProfile,
 };
 
 export default function About() {
@@ -270,6 +262,7 @@ export default function About() {
             <Spotlight className="fill-width">
               <Column
                 textVariant="body-default-l"
+                gap="16"
                 marginBottom="l"
                 padding="16"
                 radius="l"
@@ -319,17 +312,17 @@ export default function About() {
                       radius="l"
                       style={{ backdropFilter: 'blur(10px)', background: 'var(--neutral-alpha-weak)' }}
                     >
-                      <Flex fillWidth horizontal="space-between" vertical="end" marginBottom="0">
-                        <Text id={experience.company} className={`${styles.textAlign2} ${styles.smallWeight}`} variant="body-strong-xl">
+                      <div className={styles.experienceHeader}>
+                        <Text id={experience.company} className={styles.smallWeight} variant="body-strong-xl">
                           {experience.company}
                         </Text>
-                        <Text variant="heading-strong-xs" onBackground="neutral-weak">
+                        <Text variant="body-strong-m" onBackground="brand-weak">
+                          {experience.role}
+                        </Text>
+                        <Text className={styles.experienceDate} variant="heading-strong-xs" onBackground="neutral-weak">
                           {experience.timeframe}
                         </Text>
-                      </Flex>
-                      <Text variant="body-strong-m" onBackground="brand-weak" marginBottom="m">
-                        {experience.role}
-                      </Text>
+                      </div>
                       <Column as="ul" gap="0" style={{ width: "100%", maxWidth: "900px" }}>
                         {experience.achievements.map((achievement: React.ReactNode, index: number) => (
                           <Text

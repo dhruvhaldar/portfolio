@@ -305,14 +305,20 @@ const Carousel: React.FC<CarouselProps> = ({
                 border-radius: 50%;
                 cursor: pointer;
                 transition: transform 0.15s ease, background-color 0.15s ease;
-                border: 1px solid rgba(255, 255, 255, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.6);
                 color: #ffffff;
-                background-color: rgba(255, 255, 255, 0.15);
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                background-color: rgba(14, 20, 30, 0.74);
+                background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.22), transparent 45%, rgba(255, 255, 255, 0.08));
+                -webkit-backdrop-filter: blur(10px) saturate(160%);
+                backdrop-filter: blur(10px) saturate(160%);
+                box-shadow:
+                  inset 0 1px 1px rgba(255, 255, 255, 0.55),
+                  inset 0 -1px 2px rgba(255, 255, 255, 0.18),
+                  0 3px 10px rgba(0, 0, 0, 0.32);
                 padding: 0;
               }
               .carousel-popup-btn:hover {
-                background-color: rgba(255, 255, 255, 0.3);
+                background-color: rgba(14, 20, 30, 0.68);
                 transform: scale(1.08);
               }
               .carousel-popup-btn:focus-visible {

@@ -107,3 +107,28 @@
     border-color: var(--brand-alpha-weak);
   }
 }
+
+.experienceHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--static-space-12);
+  margin-bottom: var(--static-space-16);
+
+  > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .experienceDate {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+
+  @media (--s) {
+    grid-template-columns: 1fr;
+    row-gap: var(--static-space-4);
+
+    .experienceDate {
+      grid-area: auto;
+    }
+  }
+}
