@@ -105,7 +105,11 @@ The app reads the elevation grid with Rasterio, projects the coordinates from `E
 
 The two export arrows on this branch are worth following. The GeoTIFF is the original raster I’d open in QGIS. The VTP file is the triangulated surface I’d inspect in ParaView. Filtering triangles by elevation can help me examine a valley floor, but it doesn’t tell me which parts would flood. For that I’d need to know how water enters, moves through and drains out of the valley.
 
-In practice, that bridge between GIS and 3D mesh export is also where my CFD background comes back in: exporting a watershed surface as `.vtp` means I can load the exact same terrain into ParaView or even a browser-based VTK viewer like FOAMTrame to inspect slope and elevation without switching mental models.
+In practice, that bridge between GIS and 3D mesh export is also where my CFD background comes back in: exporting a watershed surface as `.vtp` means I can load the exact same terrain into ParaView or even a browser-based VTK viewer like FOAMTrame to inspect slope and elevation without switching mental models. (There is also a legacy **Illustrative 3D** view powered by `trame-pyvista` that renders spheres sized by water area as a standalone HTML scene, though I keep it clearly separated from the real DEM terrain.)
+
+![Legacy Illustrative 3D scene in IVIAT](/iviat/illustrative-3d.png)
+
+*Legacy Illustrative 3D view (`trame-pyvista`) showing spheres sized by water area, separate from the real DEM terrain.*
 
 ## Try the comparison yourself
 
