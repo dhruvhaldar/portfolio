@@ -15,8 +15,7 @@ import {
   Icon,
   SmartLink,
   SmartImage,
-  Flex,
-  Carousel
+  Flex
 } from "@/once-ui/components";
 
 import {
@@ -300,9 +299,6 @@ const components = {
   Icon,
   SmartLink,
   ProjectTable,
-  Carousel: (props: any) => (
-    <Carousel fillWidth revealedByDefault aspectRatio="16/9" style={{ width: "100%" }} {...props} />
-  ),
   iframe: (props: any) => <LazyframeVideo {...props} />,
   Video: LazyframeVideo,
 };
