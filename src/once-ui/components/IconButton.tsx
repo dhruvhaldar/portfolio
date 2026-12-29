@@ -119,6 +119,8 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps | AnchorProps>(
         aria-disabled={isDisabled ? "true" : undefined}
         aria-describedby={tooltip && isTooltipVisible ? tooltipId : undefined}
         className={classNames(
+          (variant === "primary" || variant === "secondary") && "glass-control",
+          variant === "secondary" && "glass-secondary",
           buttonStyles.button,
           buttonStyles[variant],
           iconStyles[size],

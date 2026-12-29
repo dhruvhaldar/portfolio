@@ -33,7 +33,7 @@ const Badge = forwardRef<HTMLDivElement | HTMLAnchorElement, BadgeProps>(
         paddingX="20"
         paddingY="12"
         fitWidth
-        className={effect ? styles.animation : undefined}
+        className={effect ? `glass-control ${styles.animation}` : "glass-control"}
         vertical="center"
         radius="full"
         background="neutral-weak"

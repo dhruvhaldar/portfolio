@@ -1,11 +1,8 @@
-import {
-  Column,
-  Heading,
-  Text,
-} from "@/once-ui/components";
+import { Column, Flex, Heading } from "@/once-ui/components";
+import { ResourceLink } from "@/components/ResourceLink";
+import { FaRssSquare } from "react-icons/fa";
 import { blog } from "@/app/resources";
 import { Posts } from "@/components/blog/Posts";
-import { Newsletter } from "@/components/blog/Newsletter";
 import { baseURL, person } from "@/app/resources";
 import { getPosts } from "@/app/utils/utils";
 import { sanitizeJsonLd } from "@/app/utils/security";
@@ -21,6 +18,7 @@ export async function generateMetadata() {
     description,
     alternates: {
       canonical: `https://${baseURL}/blog`,
+      types: { "application/rss+xml": `https://${baseURL}/rss.xml` },
     },
     openGraph: {
       title,
@@ -78,6 +76,15 @@ export default function Blog() {
           <Heading className={styles.headerTitle} variant="display-strong-xl" wrap="balance">
             {blog.title}
           </Heading>
+          <Flex marginBottom="m" marginTop="xs" horizontal="center">
+            <ResourceLink
+              href="/rss.xml"
+              type="application/rss+xml"
+              icon={<FaRssSquare size={24} color="#F58220" aria-hidden="true" />}
+            >
+              Follow via RSS
+            </ResourceLink>
+          </Flex>
         </Column>
 
         <Column fillWidth gap="l">
@@ -88,9 +95,6 @@ export default function Blog() {
           {postCount > 1 && (
             <Posts range={[2, 3]} columns="2" thumbnail direction="column" />
           )}
-
-          {/* Newsletter */}
-          <Newsletter />
 
           {postCount > 3 && (
             <>

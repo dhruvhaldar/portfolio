@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import { engineerProfile } from "@/app/resources/profile";
 import { Heading, Flex, Text, Button, Avatar, Column, Row, Badge } from "@/once-ui/components";
 import { Projects } from "@/components/work/Projects";
 import { baseURL, routes } from "@/app/resources";
@@ -11,14 +11,15 @@ import { sanitizeJsonLd } from "@/app/utils/security";
 // Generate metadata for SEO and social sharing
 export async function generateMetadata() {
   const title = home.title;
-  const alt_title = 'Showcasing the Best Projects';
+  const alt_title = home.title;
   const description = home.description;
-  const ogImage = `https://${baseURL}/opengraph.jpg`;
+  const ogImage = `https://${baseURL}/opengraph-image`;
   const pageUrl = `https://${baseURL}`;
 
   return {
     title,
     description,
+    keywords: engineerProfile.knowsAbout,
     openGraph: {
       title,
       description,
@@ -48,15 +49,8 @@ const structuredData = {
   name: home.title,
   description: home.description,
   url: `https://${baseURL}`,
-  image: `${baseURL}/og?title=${encodeURIComponent(home.title)}`,
-  publisher: {
-    "@type": "Person",
-    name: person.name,
-    image: {
-      "@type": "ImageObject",
-      url: `${baseURL}${person.avatar}`,
-    },
-  },
+  image: `https://${baseURL}/opengraph-image`,
+  author: engineerProfile,
 };
 
 export default function Home() {
@@ -110,7 +104,7 @@ export default function Home() {
           </Flex>
 
           <Flex fillWidth horizontal="center" paddingBottom="24">
-            <Text paddingX="l" wrap="balance" onBackground="neutral-medium" variant="heading-default-l">
+            <Text as="div" paddingX="l" onBackground="neutral-medium" variant="body-default-l" style={{ maxWidth: "65ch", display: "grid", gap: "1em", textAlign: "left" }}>
               {home.subline}
             </Text>
           </Flex>

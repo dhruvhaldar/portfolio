@@ -1,0 +1,16 @@
+.link {
+  display: flex;
+  padding: var(--static-space-16);
+  border-radius: var(--radius-l);
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.link:hover {
+  background-color: var(--neutral-alpha-medium);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--brand-solid-strong);
+  outline-offset: -3px;
+}

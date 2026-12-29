@@ -1,4 +1,5 @@
-import { Column, Flex, Heading, SmartLink, Spotlight, Text } from "@/once-ui/components";
+import { Column, Flex, Heading } from "@/once-ui/components";
+import { ResourceLink } from "@/components/ResourceLink";
 import { Posts } from "@/components/publications/Posts";
 import { baseURL } from "@/app/resources";
 import { publications, person } from "@/app/resources/content";
@@ -72,61 +73,18 @@ export default function Publication() {
             {publications.title}
           </Heading>
           <Flex marginBottom="m" marginTop="xs" gap="16" wrap horizontal="center">
-            <Spotlight style={{ borderRadius: 'var(--radius-l)' }}>
-              <SmartLink
-                href="https://scholar.google.com/citations?user=261XKxgAAAAJ&hl=en"
-                target="_blank"
-                className={styles.hover}
-                unstyled
-                style={{
-                  display: 'flex',
-                  padding: 'var(--static-space-16)',
-                  background: 'var(--neutral-alpha-weak)',
-                  backdropFilter: 'blur(10px)',
-                  borderRadius: 'var(--radius-l)',
-                  border: '1px solid var(--neutral-alpha-medium)',
-                }}
-              >
-                <Flex gap="12" vertical="center">
-                  <img
-                    src="/images/icons/g_scholar.avif"
-                    alt="Scholar icon"
-                    style={{ width: "24px", height: "24px" }}
-                  />
-                  <Text variant="body-default-m" onBackground="neutral-strong">
-                    Google Scholar profile
-                  </Text>
-                </Flex>
-              </SmartLink>
-            </Spotlight>
-
-            <Spotlight style={{ borderRadius: 'var(--radius-l)' }}>
-              <SmartLink
-                href="https://orcid.org/0000-0002-2734-313X"
-                target="_blank"
-                className={styles.hover}
-                unstyled
-                style={{
-                  display: 'flex',
-                  padding: 'var(--static-space-16)',
-                  background: 'var(--neutral-alpha-weak)',
-                  backdropFilter: 'blur(10px)',
-                  borderRadius: 'var(--radius-l)',
-                  border: '1px solid var(--neutral-alpha-medium)',
-                }}
-              >
-                <Flex gap="12" vertical="center">
-                  <img
-                    src="/images/icons/orcid.avif"
-                    alt="ORCID icon"
-                    style={{ width: "24px", height: "24px" }}
-                  />
-                  <Text variant="body-default-m" onBackground="neutral-strong">
-                    ORCID profile
-                  </Text>
-                </Flex>
-              </SmartLink>
-            </Spotlight>
+            <ResourceLink
+              href="https://scholar.google.com/citations?user=261XKxgAAAAJ&hl=en"
+              icon={<img src="/images/icons/g_scholar.avif" alt="" width={24} height={24} />}
+            >
+              Google Scholar profile
+            </ResourceLink>
+            <ResourceLink
+              href="https://orcid.org/0000-0002-2734-313X"
+              icon={<img src="/images/icons/orcid.avif" alt="" width={24} height={24} />}
+            >
+              ORCID profile
+            </ResourceLink>
           </Flex>
         </Column>
         <Column fillWidth flex={1}>

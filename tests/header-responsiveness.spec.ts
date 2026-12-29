@@ -45,3 +45,19 @@ test.describe('Header Responsiveness', () => {
         // Let's rely on screenshots or visual inspection, but here verify basic visibility logic first.
     });
 });
+
+test('About page places employment dates below long job titles on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/about');
+
+  const role = page.getByText('Software Development Engineer - II / Senior CFD Engineer', { exact: true });
+  const date = page.getByText('Dec 2022 - Jun 2025', { exact: true });
+  await expect(role).toBeVisible();
+  await expect(date).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  const titleBox = await role.boundingBox();
+  const dateBox = await date.boundingBox();
+  expect(dateBox!.y).toBeGreaterThanOrEqual(titleBox!.y + titleBox!.height);
+  expect(dateBox!.x).toBeCloseTo(titleBox!.x);
+});

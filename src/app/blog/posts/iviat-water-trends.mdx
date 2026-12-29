@@ -1,0 +1,132 @@
+---
+title: "How Much Water Stays After the Monsoon? Building IVIAT"
+publishedAt: "2026-12-28"
+summary: "I built IVI Water Trends to follow surface water through the dry season. Two watersheds in Pune helped me see why the choice of season changes the story."
+tag: "IVIAT, Surface Water, Watershed Analysis, Geospatial Analysis, Python, Streamlit, CoRE Stack, DEM, Hydrology"
+image: "/iviat/khed-terrain.png"
+---
+
+In 2024, a watershed in Mawal had a little more surface water during the monsoon than it did in 2023. By the measure I was most interested in, though, it had **less**.
+
+The area mapped in the Kharif class went from 78.41 to 79.16 hectares. The area where water persisted through Kharif, Rabi and Zaid fell from 69.33 to 67.10 hectares. If I’d plotted only the first series, I’d have missed a drop of 2.23 hectares in the second.
+
+That’s why I built [IVI Water Trends (IVIAT)](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool), my Interactive Visualization and Impact Assessment Tool—to answer a simple question:
+
+> When a village builds a farm pond or check dam, how much of that water actually stays months after the monsoon?
+
+## CoRE Stack and IIT Delhi
+
+IVIAT was featured in the CoRE Stack developer community, where I was invited to walk through how I use the data. A PhD researcher at IIT Delhi is also using the project as a reference for a study of how people use **Know Your Landscape (KYL)** to identify landscape stresses and support work on the ground.
+
+One question from that exchange has stayed with me. Who would actually use the output? For me, a useful result would be a field team looking at the Mawal plot and deciding to check what happened between the monsoon and summer of 2024. I’d be especially interested in what the people maintaining those ponds saw that year.
+
+## How I got from CFD to a watershed
+
+Most of my working day involves computational fluid dynamics. I’m used to asking what a coloured patch on a plot actually represents. With watershed data, I had to ask the same question about a blue patch on a map. A satellite can give me an estimate of the area covered by water. I’d need depth information to work out how many cubic metres it holds.
+
+I started with sample data while I was waiting for access to the live APIs. That turned out to be a useful constraint. I wanted someone else to be able to open the app, repeat a comparison and check my arithmetic without needing my credentials.
+
+Under the hood, I actually built the **`ivi_water`** Python library first—with `CoREStackClient` (`api_client.py`), `DataProcessor` (`data_processor.py`), `WaterTrendsVisualizer` (`visualizer.py`), `ExportUtils` (`export_utils.py`), a CLI (`cli.py`), and input/path safety (`security_utils.py`)—and then layered the Streamlit frontend on top of it via `dashboard_backend` later.
+
+The Streamlit app is organized into eight tabs: **Overview**, **Analysis**, **Chart studio**, **CoRE Stack reports**, **3D terrain**, **Data & downloads**, **Live API**, and **Documentation**. Global sidebar filters (Locations, Seasons, and Year range) drive **Overview**, **Analysis**, **Chart studio**, and **Data & downloads**, while **CoRE Stack reports** keeps its own year controls. It now includes saved CoRE Stack reports for two micro-watersheds in Pune district, Maharashtra: Khed (`18_108086`, `1,266.75 ha`) and Mawal (`18_70700`, `1,783.62 ha`). Those IDs matter—the figures here describe two specific watersheds, not the whole of either block. I chose them because they sit in the same district with matching 2017–2025 CoRE Stack coverage, yet behave very differently: Khed holds very little persistent surface water (`0.29%` in 2025), while Mawal holds `4.06%`, making them an ideal pair for testing whether seasonal persistence and area-normalized comparisons tell a clearer story than raw hectares alone. When you have API credentials configured, the **Live API** tab can also fetch fresh observations directly from `https://api.corestack.org/v1`—requests only run when you press a button, and your API key stays in the current browser session rather than being written to disk.
+
+## Reading the workflow
+
+<img src="/iviat/workflow.svg" alt="IVIAT workflow showing the water analysis, report comparison and terrain branches and their export formats" style={{ aspectRatio: "1327 / 774", objectFit: "contain" }} />
+
+<Column gap="4">
+  <SmartLink href="/iviat/workflow.svg">Open the full-size workflow diagram</SmartLink>
+  <SmartLink href="https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/docs/diagrams/workflow.dot">View the Graphviz source</SmartLink>
+</Column>
+
+The first split in the diagram is the important one. I can start with a table of observations, open a published watershed report or inspect the terrain. Each route answers a different question.
+
+### 1. What changed at a particular site?
+
+The four inputs on the water analysis branch all end up in the same table. I can use the examples, read the saved reports, upload a CSV (up to 20 MB, with strict validation that rejects missing required fields, invalid years, negative/nonfinite areas, or duplicate keys rather than silently dropping them) or fetch observations through the authenticated API. A row needs a location, year, season and water area in hectares. If two rows have the same location, year and season, I want to resolve that before calculating an average.
+
+The CoRE Stack reports have three overlapping classes. I keep the original labels alongside the shorter season names used by the Python library.
+
+- **Kharif** maps to monsoon.
+- **Kharif-Rabi** tracks water that persists into winter.
+- **Kharif-Rabi-Zaid** tracks water that persists into summer.
+
+Adding all three would count some of the same water several times. Instead, I follow one class across years. That gives me nine observations per class from 2017 through 2025, or 54 across the two watersheds. A straight line fitted to one series gives a slope in hectares per year. Across all 6 estimable location/season groups, all 6 show a decreasing fitted water area, with the largest drop at **-1.39 ha/year** for `18_70700` (summer). Those are descriptive fits rather than forecasts, and I check the individual years too—a slope alone would hide the 2023–2024 reversal in Mawal that caught my attention.
+
+![IVIAT seasonal water area trends in Light theme](/iviat/seasonal-trends.png)
+
+*Seasonal water area trends across years for the selected watershed.*
+
+There’s a second, optional table for natural resource management (NRM) work, matched by location and year. A recorded zero means no pond was built; a blank means we simply don't have that record. Rather than guessing, I exclude unmatched rows from the pond comparison while still keeping their water data in the seasonal analysis. In the bundled sample dataset (18 of 18 filtered observations), **Intervention statistics** shows a mean observed area of **55.47 ha** with ponds (`pond_presence = 1`) compared to **34.16 ha** without (`pond_presence = 0`)—**21.31 ha** higher in the pond-present group. As the app notes, this comparison uses matched observations and can reflect differences in locations, seasons, or years; it does not establish a pond effect.
+
+![IVIAT Pond comparison tab showing observations with and without ponds](/iviat/pond-comparison.png)
+
+*Pond comparison view in the Overview tab, pairing the intervention trend chart with the summary table.*
+
+For a field team, I’d export a short summary as **PDF**, plain **text**, or a bundled **ZIP** archive. For someone who wants to check which rows went into a result or run their own scripts, I’d send the filtered **CSV**, **Excel**, **JSON**, or **Parquet** file. From **Chart studio**, I can also pick a single chart for export—choosing between **Seasonal Trends**, **Water Body Count Distribution**, **Water Area Distribution by Season** (box plot), **Water Area vs Crop Yield** (scatter), or the **4-panel Dashboard**—and download it as a PNG or a standalone interactive **HTML** chart (`studio-chart.html`) so a colleague can inspect individual points in a web browser without installing Python, while keeping the warning that overlapping seasonal classes shouldn't be read as unique water-covered land. On the terrain branch, **GeoTIFF** and **VTP** exports carry the elevation data into QGIS or ParaView.
+
+![Average Seasonal Water Trends chart exported from IVIAT Chart studio](/iviat/chart-studio.png)
+
+*Chart studio export showing seasonal water area across years (note that seasonal classes may overlap).*
+
+![Water Body Count Distribution across all seasons](/iviat/water-body-count.png)
+
+*Distribution of water body counts across perennial, winter, and monsoon seasons.*
+
+![Water Area Distribution by Season box plot](/iviat/water-area-boxplot.png)
+
+*Box plot comparing water area spread across perennial, winter, and monsoon seasons.*
+
+![Water Area vs Crop Yield Ton Per Ha scatter plot](/iviat/crop-yield-scatter.png)
+
+*Comparing water area against crop yield (tonnes/ha) with and without interventions.*
+
+![Water Trends Dashboard summary](/iviat/dashboard-summary.png)
+
+*Multi-panel dashboard summary combining seasonal trends, water body counts, yearly comparison, and distribution.*
+
+### 2. How do two watersheds compare?
+
+The report explorer has its own year controls. This is where I switch from hectares to a percentage, and where it’s particularly easy to pick the wrong denominator.
+
+![IVIAT report explorer showing persistent water as a share of watershed area and the change between two three-year periods](/iviat/watersheds.png)
+
+*The two charts use the same water class. The left compares places in 2025. The right compares each place with its own earlier years.*
+
+In 2025, Khed had 3.70 hectares of persistent surface water across 1,266.75 hectares of land and water. That works out to **0.29% of the watershed**. Mawal had 72.50 hectares across 1,783.62 hectares, or **4.06%**.
+
+Now take that same 72.50 and divide it by Mawal’s Kharif water area of 80.18 hectares. The answer is **90.4%**. That tells me how the persistent extent compares with the monsoon extent. It would be a mistake to say that Mawal retained 90.4% of its rainfall.
+
+The chart on the right compares the mean for 2017–2019 with the mean for 2023–2025. Persistent area fell by 15.6% in Khed and 12.0% in Mawal. I’d want to look at rainfall, water use and when the structures were built before attributing either change to an intervention.
+
+### 3. Where does the water sit in the landscape?
+
+The screenshot at the top is the Khed terrain viewer running locally. That dark blue strip down the middle is low ground. **Blue means elevation here, not water.** I used a digital elevation model (DEM) for this view, independently of the seasonal observations.
+
+The app reads the elevation grid with Rasterio, projects the coordinates from `EPSG:4326` into metres using UTM zone 43N (`EPSG:32643`) with PyProj, and builds a triangular surface inside the watershed boundary at roughly 26 m east-west × 21 m north-south spacing. Plotly/WebGL renders it in the browser. At `1×` scale, the sampled elevations for Khed (`18_108086`) run from **601.0 m** to **795.5 m** (**194.5 m** of relief) across **44,814** terrain triangles. I can adjust vertical exaggeration up to `5×` to inspect a shallow feature without changing the underlying elevation values or VTK exports.
+
+To make ridges and valleys easier to read, the viewer supports **Relief shading** (directional lighting) alongside **Uniform lighting** (flat elevation colors without shadows), plus an **Elevation color range** slider (`601.00 m` to `795.52 m`) that narrows the color scale to highlight subtle relief without altering the geometry or VTK exports. There is also an **Elevation threshold** filter that keeps or inverts complete terrain triangles based on their original `elevation_m` values (for example, keeping triangles where **All vertices** fall **Between** the lower and upper limits, or toggling **Invert** to keep the rejected triangles instead—cells are always selected whole rather than cut along an interpolated contour). That changes both the displayed and exported mesh, while reminding the user that the retained triangle-count fraction is not a measured water or flood area.
+
+The two export arrows on this branch are worth following. The **DEM subset GeoTIFF** stays as the original, unthresholded elevation raster I’d open in QGIS. The **VTK terrain mesh (`.vtp`)** uses the thresholded selection, keeps coordinates and elevations physical and unexaggerated, and stores the UTM origin and CRS (`EPSG:32643`) so absolute projected coordinates can be recovered in ParaView. Under **Terrain source metadata**, the app also records the exact DEM coverage (`dem:pune_khed_dem_raster`, retrieved `04 Dec 2026, 09:18 IST`), notes that elevations are in metres per the report legend, and flags that the vertical datum and survey accuracy haven’t been independently established.
+
+I’ve structured the 3D terrain work into explicit phases so it’s clear what’s verified today and what’s still ahead:
+
+- **Phase 0 (complete):** Verify DEM service, watershed identity, CRS, nodata handling, units, response size, and source provenance; document rendering choices and data gaps.
+- **Phase 1 (complete):** Bounded, real DEM terrain with watershed clipping, rotation, zoom, elevation colors, vertical exaggeration, and HTML, GeoTIFF, and physical VTK mesh exports.
+- **Phase 2 (not implemented):** Georeferenced waterbody and drainage overlays, after verifying feature geometry and attributes.
+- **Phase 3 (not implemented):** Temporal water/land-cover overlays with validated year conventions.
+- **Phase 4 (not implemented):** Calibrated hydrological or hydraulic scenarios, requiring additional model inputs and validation.
+
+Filtering triangles by elevation can help me examine a valley floor, but it doesn’t tell me which parts would flood. For that I’d need to know how water enters, moves through and drains out of the valley.
+
+In practice, that bridge between GIS and 3D mesh export is also where my CFD background comes back in: exporting a watershed surface as `.vtp` means I can load the exact same terrain into ParaView or even a browser-based VTK viewer like FOAMTrame to inspect slope and elevation without switching mental models. (There is also a legacy **Illustrative 3D** view powered by `trame-pyvista` that renders spheres sized by water area as a standalone HTML scene, though I keep it clearly separated from the real DEM terrain.)
+
+![Legacy Illustrative 3D scene in IVIAT](/iviat/illustrative-3d.png)
+
+*Legacy Illustrative 3D view (`trame-pyvista`) showing spheres sized by water area, separate from the real DEM terrain.*
+
+## Try the comparison yourself
+
+The [repository](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool) includes the [Khed report](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/data/core_stack/khed.json) and the [Mawal report](https://github.com/dhruvhaldar/IVI-Water-Trends---Interactive-Visualization-and-Impact-Assessment-Tool/blob/main/data/core_stack/mawal.json). From the project directory on Linux or macOS, run `./run-dashboard.sh`. Choose **CoRE Stack reports** in the sidebar, then open the tab with the same name. Select **Surface water** and compare the 2023 and 2024 rows for Mawal. You won’t need an API key.
+
+From there, you can explore **Analysis** for per-location/season linear trend slopes, **Chart studio** for customizable area/box/scatter/dashboard exports (`studio-chart.html` and PNGs), **3D terrain** for interactive WebGL DEM inspection with `1×`–`5×` vertical exaggeration and GeoTIFF/VTP exports, and **Data & downloads** for filtered CSV, Excel, JSON, Parquet, PDF, and ZIP outputs.
