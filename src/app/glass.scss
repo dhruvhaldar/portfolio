@@ -1,7 +1,7 @@
 // Share the carousel's brand tint without blurring text or images inside panels.
 :root {
-  --glass-rim: color-mix(in srgb, var(--function-brand-500) 18%, transparent);
-  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-rim: color-mix(in srgb, var(--function-brand-500) 24%, transparent);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
 }
 
 [data-theme="dark"] {
@@ -14,19 +14,19 @@
   background-image: linear-gradient(145deg, var(--glass-highlight) -90%, transparent 32%, transparent 78%, var(--glass-rim) 130%);
   box-shadow:
     inset 0 0 0 1px var(--glass-rim),
-    inset 1px 1px 1px var(--glass-highlight),
+    inset 1px 1px 1.5px var(--glass-highlight),
     inset -1px -1px 3px var(--glass-rim),
-    0 3px 12px rgba(0, 30, 24, 0.08);
-  -webkit-backdrop-filter: blur(12px) saturate(155%);
-  backdrop-filter: blur(12px) saturate(155%);
+    0 8px 28px rgba(0, 20, 16, 0.12);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
 }
 
 .glass-panel {
-  background-color: color-mix(in srgb, var(--surface-background) 48%, transparent);
+  background-color: color-mix(in srgb, var(--surface-background) 32%, transparent);
 }
 
 .glass-nav {
-  background-color: color-mix(in srgb, var(--page-background) 82%, transparent);
+  background-color: color-mix(in srgb, var(--page-background) 62%, transparent);
   border: 1px solid var(--glass-rim);
 
   [aria-current="page"] {
@@ -37,7 +37,7 @@
 }
 
 .glass-control.glass-secondary:not(:disabled):not([aria-disabled="true"]) {
-  background-color: color-mix(in srgb, var(--surface-background) 45%, transparent);
+  background-color: color-mix(in srgb, var(--surface-background) 30%, transparent);
   border-color: var(--glass-rim);
 
   &:hover {
