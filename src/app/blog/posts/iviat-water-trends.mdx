@@ -26,7 +26,7 @@ Most of my working day involves computational fluid dynamics. I’m used to aski
 
 I started with sample data while I was waiting for access to the live APIs. That turned out to be a useful constraint. I wanted someone else to be able to open the app, repeat a comparison and check my arithmetic without needing my credentials.
 
-Under the hood, I actually built the **`ivi_water`** Python library first—with dedicated modules for the CoRE Stack API client (`api_client.py`), data validation and trend/NRM processing (`data_processor.py`), chart generation (`visualizer.py`), multi-format exports (`export_utils.py`), a CLI (`cli.py`), and input/path safety (`security_utils.py`)—and then layered the Streamlit frontend on top of it later.
+Under the hood, I actually built the **`ivi_water`** Python library first—with `CoREStackClient` (`api_client.py`), `DataProcessor` (`data_processor.py`), `WaterTrendsVisualizer` (`visualizer.py`), `ExportUtils` (`export_utils.py`), a CLI (`cli.py`), and input/path safety (`security_utils.py`)—and then layered the Streamlit frontend on top of it via `dashboard_backend` later.
 
 The Streamlit app is organized into eight tabs: **Overview**, **Analysis**, **Chart studio**, **CoRE Stack reports**, **3D terrain**, **Data & downloads**, **Live API**, and **Documentation**. Global sidebar filters (Locations, Seasons, and Year range) drive **Overview**, **Analysis**, **Chart studio**, and **Data & downloads**, while **CoRE Stack reports** keeps its own year controls. It now includes saved CoRE Stack reports for two micro-watersheds in Pune district, Maharashtra: Khed (`18_108086`) and Mawal (`18_70700`). Those IDs matter—the figures here describe two specific watersheds, not the whole of either block. When you have API credentials configured, the **Live API** tab can also fetch fresh observations directly from `https://api.corestack.org/v1`—requests only run when you press a button, and your API key stays in the current browser session rather than being written to disk.
 
@@ -43,7 +43,7 @@ The first split in the diagram is the important one. I can start with a table of
 
 ### 1. What changed at a particular site?
 
-The four inputs on the water analysis branch all end up in the same table. I can use the examples, read the saved reports, upload a CSV or fetch observations through the authenticated API. A row needs a location, year, season and water area in hectares. If two rows have the same location, year and season, I want to resolve that before calculating an average.
+The four inputs on the water analysis branch all end up in the same table. I can use the examples, read the saved reports, upload a CSV (up to 20 MB, with strict validation that rejects missing required fields, invalid years, negative/nonfinite areas, or duplicate keys rather than silently dropping them) or fetch observations through the authenticated API. A row needs a location, year, season and water area in hectares. If two rows have the same location, year and season, I want to resolve that before calculating an average.
 
 The CoRE Stack reports have three overlapping classes. I keep the original labels alongside the shorter season names used by the Python library.
 
